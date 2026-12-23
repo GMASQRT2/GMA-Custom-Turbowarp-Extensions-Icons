@@ -85,6 +85,16 @@ class UltraMathExtension {
           }
         },
         {
+          opcode: 'terminal',
+          blockType: Scratch.BlockType.REPORTER,
+          text: '[n]?',
+          arguments: {
+            n: {
+              type: Scratch.ArgumentType.NUMBER
+            }
+          }
+        },
+        {
           opcode: 'polygonal',
           blockType: Scratch.BlockType.REPORTER,
           text: 'Polygonal([s], [n])',
