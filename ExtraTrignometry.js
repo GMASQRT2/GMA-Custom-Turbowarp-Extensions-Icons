@@ -104,6 +104,8 @@ class ExtraTrigonometryExtension {
   }
 
   findSASTriangle(args) {
+    var a = args.a;
+    var b = args.b;
     var C = null
     if (args.UNIT === 'degrees' || args.UNIT === 'deg' || args.UNIT === 'd' || args.UNIT === '°') {
         C = args.THETA * (Math.PI / 180);
@@ -116,7 +118,7 @@ class ExtraTrigonometryExtension {
         C = args.THETA * (Math.PI / 180);
     }
 
-    return (0.5 * (args.a * args.b)) * Math.sin(C);
+    return 0.5 * a * b * Math.sin(C);
   }
 
   doTrigFunction(args) {
