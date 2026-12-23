@@ -11,7 +11,8 @@ class ExtraTrigonometryExtension {
       color2: '#0f9e5e', // in between
       color3: '#0d854f', // darkest
       blocks: [
-        {
+        /*{
+          // doesnt work :(
           opcode: 'findSASTriangle',
           blockType: Scratch.BlockType.REPORTER,
           text: 'find area of SAS triangle with side1 (a) = [a], side2 (b) = [b], and angle (C) = [ANGLE] in [UNIT]',
@@ -30,7 +31,7 @@ class ExtraTrigonometryExtension {
                 defaultValue: 'deg'
             },
           }
-        },
+        }*/,
         {
           opcode: 'doTrigFunction',
           blockType: Scratch.BlockType.REPORTER,
