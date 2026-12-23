@@ -127,6 +127,17 @@ class UltraMathExtension {
             }
           }
         },
+        '---',
+        {
+          opcode: 'convertIntoXeY',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'convert [n] into scientific notation',
+          arguments: {
+            n: {
+              type: Scratch.ArgumentType.STRING
+            }
+          }
+        },
       ]
     };
   }
@@ -238,6 +249,43 @@ class UltraMathExtension {
   digammaFunc(args) {
     var z = args.z;
     return Math.log(z) - (1 / (2 * z));
+  }
+
+  convertIntoXeY(args) {
+    var n = args.n;
+    n = n.toString();
+    var digits = n.length;
+    var e = digits - 1;
+
+    var fD = '';
+    var strRead = 0;
+    if (n.charAt(0) === '-') {
+      fD = n.charAt(1);
+      strRead = 2;
+    } else {
+      fD = n.charAt(0);
+      strRead = 1;
+    }
+
+    var rD = '';
+    for (var i = 1; i < 17; i++) {
+      rD = (rD + n.charAt(strRead));
+      strRead++;
+    }
+
+    var ce = '';
+
+    if (rD === '') {
+      ce = fD;
+    } else {
+      ce = fD + '.' + rD;
+    }
+
+    if (n.charAt(0) !== '-') {
+      return ce + 'e+' + e;
+    } else {
+      return '-' + ce + 'e+' + e;
+    }
   }
 }
 
