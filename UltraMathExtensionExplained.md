@@ -2,4 +2,17 @@
 ## custom extension made by GMASQRT2 or Gamma for short
 
 ### Here is a list of UM blocks and what they do
-()^(): 
+(a)^(b): Returns the exponentiated number
+(a)^^(b): Returns the tetrated number
+(a)^^^(b): Returns the pentated number
+(a)^^^^(b): Returns the hexated number
+
+(n)!: Returns the factorial of n
+(n)!!: Returns the semifactorial of n
+(n)?: Returns the terminal (triangular) number of n
+Polygonal(s, n): Returns the s-polygonal number of n
+Γ(z): Returns the gamma function number of z according to the Stirling Approximation
+σ(x): Returns the sigmoid function number of x
+Ϝ(z): Returns the digamma function number of z according to the Asymptotic formulae
+
+convert (n) into scientific notation: Returns the scientific notation of n (note: it may also return unwanted zeros so uh ignore that/WARNING: WILL BREAK IF THE NUMBER IS NOT AN INTEGER)
