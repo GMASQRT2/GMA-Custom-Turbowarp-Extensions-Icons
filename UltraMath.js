@@ -139,7 +139,7 @@ class UltraMathExtension {
         return NaN;
     }
 
-    return Math.pow(base, result);
+    return Math.pow(base, exponent);
   }
 
   tetration(args) {
