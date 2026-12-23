@@ -1,8 +1,11 @@
 class ExtraTrigonometryExtension {
   getInfo() {
+    const icon = 'https://raw.githubusercontent.com/GMASQRT2/GMA-Custom-Turbowarp-Extensions-Icons/refs/heads/main/iconExtraTrigonometry.svg';
+
     return {
       id: 'extratrig',
       name: 'ExtraTrigonometry',
+      menuIconURI: icon,
       // colors
       color1: '#12b86d', // brightest
       color2: '#0f9e5e', // in between
