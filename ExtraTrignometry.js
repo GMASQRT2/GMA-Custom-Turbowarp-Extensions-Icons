@@ -116,7 +116,7 @@ class ExtraTrigonometryExtension {
         C = args.THETA * (Math.PI / 180);
     }
 
-    return 0.5 * ((args.a * args.b) * Math.sin(C));
+    return (0.5 * (args.a * args.b)) * Math.sin(C);
   }
 
   doTrigFunction(args) {
