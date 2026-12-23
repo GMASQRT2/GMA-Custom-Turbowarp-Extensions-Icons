@@ -1,7 +1,7 @@
 # UltraMath TurboWarp Custom Extension
 ## custom extension made by GMASQRT2 or Gamma for short
 
-### Here is a list of UM blocks and what they do
+### Here is a list of UM blocks and what they do (best to view this raw)
 (a)^(b): Returns the exponentiated number
 (a)^^(b): Returns the tetrated number
 (a)^^^(b): Returns the pentated number
