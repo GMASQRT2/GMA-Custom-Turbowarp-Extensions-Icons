@@ -12,6 +12,22 @@ class UltraMathExtension {
       color3: '#3d6614', // darkest
       blocks: [
         {
+          opcode: 'operation',
+          blockType: Scratch.BlockType.REPORTER,
+          text: '[a] [op] [b]',
+          arguments: {
+            a: {
+              type: Scratch.ArgumentType.NUMBER
+            },
+            b: {
+              type: Scratch.ArgumentType.NUMBER,
+            },
+            op: {
+              type: Scratch.ArgumentType.STRING,
+            }
+          }
+        },
+        {
           opcode: 'exponentation',
           blockType: Scratch.BlockType.REPORTER,
           text: '[b] ^ [e]',
@@ -85,6 +101,16 @@ class UltraMathExtension {
           }
         },
         {
+          opcode: 'reciprocal',
+          blockType: Scratch.BlockType.REPORTER,
+          text: '1/[x]',
+          arguments: {
+            x: {
+              type: Scratch.ArgumentType.NUMBER
+            }
+          }
+        },
+        {
           opcode: 'terminal',
           blockType: Scratch.BlockType.REPORTER,
           text: '[n]?',
@@ -150,6 +176,32 @@ class UltraMathExtension {
         },
       ]
     };
+  }
+
+  operation(args) {
+    var a = args.a;
+    var b = args.b;
+    var op = args.op;
+
+    if (op === '+') {
+      return a + b;
+    } else if (op === '-') {
+      return a - b;
+    } else if (op === '*' || op === 'x' || op === '×') {
+      return a * b;
+    } else if (op === '/' || op === '÷') {
+      return a / b;
+    } else if (op === '//') {
+      return Math.floor(a / b);
+    } else if (op === '%' || op === 'mod') {
+      return a % b;
+    } else if (op === '^' || op === '**') {
+      return Math.pow(a, b);
+    } else if (op === 'root' || op === '√') {
+      return Math.pow(a, (1 / b));
+    } else {
+      return NaN;
+    }
   }
 
   exponentation(args) {
@@ -235,6 +287,18 @@ class UltraMathExtension {
       }
     }
     return r;
+  }
+
+  reciprocal(args) {
+    var x = args.x;
+
+    return 1 / x;
+  }
+
+  terminal(args) {
+    var n = args.n;
+
+    return (n * (n + 1)) / 2;
   }
 
   polygonal(args) {
