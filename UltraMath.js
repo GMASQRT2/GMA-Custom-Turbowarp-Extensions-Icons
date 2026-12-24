@@ -198,7 +198,7 @@ class UltraMathExtension {
     } else if (op === '^' || op === '**') {
       return Math.pow(a, b);
     } else if (op === 'root' || op === '√') {
-      return Math.pow(a, (1 / b));
+      return Math.pow(b, (1 / a));
     } else {
       return NaN;
     }
