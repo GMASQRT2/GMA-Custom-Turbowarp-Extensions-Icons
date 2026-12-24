@@ -79,6 +79,16 @@ class UltraMathExtension {
             }
           }
         },
+        {
+          opcode: 'cuberoot',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'cbrt of [n]',
+          arguments: {
+            n: {
+              type: Scratch.ArgumentType.NUMBER
+            },
+          }
+        },
         '---',
         {
           opcode: 'factorial',
@@ -178,32 +188,6 @@ class UltraMathExtension {
     };
   }
 
-  operation(args) {
-    var a = args.a;
-    var b = args.b;
-    var op = args.op;
-
-    if (op === '+') {
-      return a + b;
-    } else if (op === '-') {
-      return a - b;
-    } else if (op === '*' || op === 'x' || op === '×') {
-      return a * b;
-    } else if (op === '/' || op === '÷') {
-      return a / b;
-    } else if (op === '//') {
-      return Math.floor(a / b);
-    } else if (op === '%' || op === 'mod') {
-      return a % b;
-    } else if (op === '^' || op === '**') {
-      return Math.pow(a, b);
-    } else if (op === 'root' || op === '√') {
-      return Math.pow(b, (1 / a));
-    } else {
-      return NaN;
-    }
-  }
-
   exponentation(args) {
     var base = args.b;
     var exponent = args.e;
@@ -258,6 +242,44 @@ class UltraMathExtension {
       result = this.pentation({b: base, e: result});
     }
     return result;
+  }
+
+  operation(args) {
+    var a = args.a;
+    var b = args.b;
+    var op = args.op;
+
+    if (op === '+') {
+      return a + b;
+    } else if (op === '-') {
+      return a - b;
+    } else if (op === '*' || op === 'x' || op === '×') {
+      return a * b;
+    } else if (op === '/' || op === '÷') {
+      return a / b;
+    } else if (op === '//') {
+      return Math.floor(a / b);
+    } else if (op === '%' || op === 'mod') {
+      return a % b;
+    } else if (op === '^' || op === '**') {
+      return this.exponentation({b: a, e: b});
+    } else if (op === '^^') {
+      return this.tetration({b: a, e: b});
+    } else if (op === '^^^') {
+      return this.pentation({b: a, e: b});
+    } else if (op === '^^^^') {
+      return this.hexation({b: a, e: b});
+    } else if (op === 'root' || op === '√') {
+      return this.exponentation({b: b, e: (1 / a)});
+    } else {
+      return NaN;
+    }
+  }
+
+  cuberoot(args) {
+    var n = args.n;
+
+    return Math.cbrt(n);
   }
 
   factorial(args) {
