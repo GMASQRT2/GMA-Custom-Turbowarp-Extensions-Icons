@@ -133,7 +133,7 @@ class UltraMathExtension {
         {
           opcode: 'polygonal',
           blockType: Scratch.BlockType.REPORTER,
-          text: 'Polygonal([s], [n])',
+          text: 'Polygonal[s], [n]',
           arguments: {
             s: {
               type: Scratch.ArgumentType.NUMBER
@@ -146,7 +146,7 @@ class UltraMathExtension {
         {
           opcode: 'gammaFunc',
           blockType: Scratch.BlockType.REPORTER,
-          text: 'Γ([z])',
+          text: 'Γ[z]',
           arguments: {
             z: {
               type: Scratch.ArgumentType.NUMBER
@@ -154,9 +154,22 @@ class UltraMathExtension {
           }
         },
         {
+          opcode: 'betaFunc',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'B[x], [y]',
+          arguments: {
+            x: {
+              type: Scratch.ArgumentType.NUMBER
+            },
+            y: {
+              type: Scratch.ArgumentType.NUMBER
+            }
+          }
+        },
+        {
           opcode: 'sigmoid',
           blockType: Scratch.BlockType.REPORTER,
-          text: 'σ([x])',
+          text: 'σ[x]',
           arguments: {
             x: {
               type: Scratch.ArgumentType.NUMBER
@@ -166,7 +179,7 @@ class UltraMathExtension {
         {
           opcode: 'digammaFunc',
           blockType: Scratch.BlockType.REPORTER,
-          text: 'Ϝ([z])',
+          text: 'Ϝ[z]',
           arguments: {
             z: {
               type: Scratch.ArgumentType.NUMBER
@@ -184,8 +197,19 @@ class UltraMathExtension {
             }
           }
         },
+        {
+          opcode: 'NaN',
+          blockType: Scratch.BlockType.REPORTER,
+          text: 'NaN',
+          arguments: {
+          }
+        },
       ]
     };
+  }
+
+  NaN() {
+    return NaN;
   }
 
   exponentation(args) {
@@ -261,7 +285,7 @@ class UltraMathExtension {
       return Math.floor(a / b);
     } else if (op === '%' || op === 'mod') {
       return a % b;
-    } else if (op === '^' || op === '**') {
+    } else if (op === '^' || op === '**' || op === 'pow') {
       return this.exponentation({b: a, e: b});
     } else if (op === '^^') {
       return this.tetration({b: a, e: b});
@@ -335,6 +359,13 @@ class UltraMathExtension {
     var tau = 2 * Math.PI;
 
     return Math.sqrt(tau / z) * Math.pow(z / Math.E, z);
+  }
+
+  betaFunc(args) {
+    var x = args.x;
+    var y = args.y;
+
+    return ((Math.sqrt(2 * Math.PI)) * ((Math.pow(x, x - 0.5)) * (Math.pow(y, y - 0.5) / ((Math.pow(x + y, x + y - 0.5))))));
   }
 
   sigmoid(args) {
